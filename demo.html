@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Cold Leads demo</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; padding: 24px; max-width: 720px; margin-inline: auto; line-height: 1.5; }
+  label { display: block; margin-top: 14px; font-weight: 600; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; font: inherit; }
+  button { margin-top: 18px; padding: 12px 20px; font: inherit; font-weight: 700; cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-word; background: rgba(127,127,127,.15); padding: 16px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<h1>No Cold Leads</h1>
+<p>Try the library. Nothing is sent anywhere. It scores the enquiry, plans the follow ups, and writes the first reply.</p>
+<label>Name <input id="name" value="Sara Khan"></label>
+<label>Email <input id="email" value="sara@example.com"></label>
+<label>Phone <input id="phone" value="+44 7700 900123"></label>
+<label>Service <input id="service" value="roof repair"></label>
+<label>Message <textarea id="message" rows="3">Urgent, the roof is leaking today and we are ready to book.</textarea></label>
+<button id="run">Score it and plan follow ups</button>
+<pre id="out">Press the button.</pre>
+<script type="module">
+import { validateLead, scoreLead, followUpPlan, messageFor } from "../src/index.js";
+
+const business = {
+  timeZone: "Europe/London",
+  hours: { mon: [[9,17]], tue: [[9,17]], wed: [[9,17]], thu: [[9,17]], fri: [[9,17]], sat: [["10:00","14:00"]], sun: [] },
+};
+
+document.getElementById("run").addEventListener("click", () => {
+  const value = (id) => document.getElementById(id).value;
+  const { valid, errors, lead } = validateLead({
+    name: value("name"), email: value("email"), phone: value("phone"),
+    service: value("service"), message: value("message"),
+  });
+  const out = document.getElementById("out");
+  if (!valid) { out.textContent = "Fix these first:\n" + errors.join("\n"); return; }
+  const score = scoreLead(lead);
+  const plan = followUpPlan({ receivedAt: new Date(), business })
+    .map((s) => `${s.step}. ${new Date(s.dueAt).toLocaleString()}  ${s.purpose}`)
+    .join("\n");
+  const reply = messageFor("acknowledgement", {
+    firstName: lead.firstName, businessName: "North Roofing",
+    service: lead.service, replyBy: "today by 5pm", businessPhone: "+44 7700 900123",
+  });
+  out.textContent =
+    `Score: ${score.score}/100 (${score.band})\nReasons: ${score.reasons.join(", ")}\n\n` +
+    `Follow up plan:\n${plan}\n\nFirst reply:\n${reply}`;
+});
+</script>
+</body>
+</html>
