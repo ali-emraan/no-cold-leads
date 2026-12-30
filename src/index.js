@@ -4,6 +4,12 @@
 // This library never sends a message. It prepares the decision, the
 // timing, and the wording. Your app owns sending and consent.
 
+import { LOCALE_TEMPLATES, URGENCY_WORDS_BY_LOCALE, urgencyWordsFor } from "./locales.js";
+import { holidayPack, holidayPacksForYears, usFederalHolidays, englandWalesBankHolidays, easterSunday } from "./holidays.js";
+
+export { LOCALE_TEMPLATES, URGENCY_WORDS_BY_LOCALE, urgencyWordsFor };
+export { holidayPack, holidayPacksForYears, usFederalHolidays, englandWalesBankHolidays, easterSunday };
+
 const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const WEEKDAY_TO_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
@@ -83,10 +89,7 @@ export function findDuplicate(existingLeads = [], candidate = {}, options = {}) 
   return { duplicate: false, match: null, reason: null };
 }
 
-const URGENCY_WORDS = [
-  "urgent", "asap", "today", "tomorrow", "emergency", "leaking", "broken",
-  "no heating", "no hot water", "this week", "ready to book", "quote please",
-];
+const URGENCY_WORDS = urgencyWordsFor();
 
 export function scoreLead(input = {}, options = {}) {
   const lead = normalizeLead(input);
@@ -102,7 +105,8 @@ export function scoreLead(input = {}, options = {}) {
   if (lead.budget !== null && lead.budget !== "" && Number(lead.budget) > 0) add(10, "budget provided");
   if (lead.preferredTime) add(10, "preferred time provided");
   const haystack = `${lead.service} ${lead.message}`.toLowerCase();
-  const urgency = URGENCY_WORDS.filter((word) => haystack.includes(word));
+  const words = options.locales ? urgencyWordsFor(options.locales) : URGENCY_WORDS;
+  const urgency = words.filter((word) => haystack.includes(word.toLowerCase()));
   if (urgency.length) add(Math.min(15, urgency.length * 8), `urgency signal: ${urgency.join(", ")}`);
   if ((options.highValueServices ?? []).some((s) => haystack.includes(String(s).toLowerCase()))) {
     add(10, "high value service");
@@ -256,6 +260,16 @@ export const TEMPLATES = {
 export function messageFor(kind, data = {}) {
   const template = TEMPLATES[kind];
   if (!template) throw new Error(`unknown template: ${kind}. Known: ${Object.keys(TEMPLATES).join(", ")}`);
+  return renderTemplate(template, data);
+}
+
+export function messageForLocale(kind, locale = "en", data = {}) {
+  const pack = locale === "en" ? TEMPLATES : LOCALE_TEMPLATES[locale];
+  if (!pack) {
+    throw new Error(`unknown locale: ${locale}. Available: en, ${Object.keys(LOCALE_TEMPLATES).join(", ")}`);
+  }
+  const template = pack[kind];
+  if (!template) throw new Error(`unknown template: ${kind}. Known: ${Object.keys(pack).join(", ")}`);
   return renderTemplate(template, data);
 }
 

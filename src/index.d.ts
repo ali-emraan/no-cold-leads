@@ -43,8 +43,17 @@ export function validateLead(input?: LeadInput, options?: { requireMessage?: boo
 export function leadKey(input?: LeadInput): string;
 export function findDuplicate(existingLeads: LeadInput[], candidate: LeadInput, options?: { windowHours?: number }):
   { duplicate: boolean; match: LeadInput | null; reason: string | null };
-export function scoreLead(input?: LeadInput, options?: { highValueServices?: string[] }):
+export function scoreLead(input?: LeadInput, options?: { highValueServices?: string[]; locales?: string[] }):
   { score: number; band: "hot" | "warm" | "cold"; reasons: string[] };
+export const LOCALE_TEMPLATES: Record<string, Record<string, string>>;
+export const URGENCY_WORDS_BY_LOCALE: Record<string, string[]>;
+export function urgencyWordsFor(locales?: string[]): string[];
+export function messageForLocale(kind: string, locale?: string, data?: Record<string, unknown>): string;
+export function holidayPack(country: string, year?: number): string[];
+export function holidayPacksForYears(country: string, years: number[]): string[];
+export function usFederalHolidays(year: number): string[];
+export function englandWalesBankHolidays(year: number): string[];
+export function easterSunday(year: number): Date;
 export function isBusinessOpen(at?: string | Date, business?: BusinessHours): boolean;
 export function nextBusinessOpening(at?: string | Date, business?: BusinessHours): Date;
 export function clampToBusinessHours(at?: string | Date, business?: BusinessHours): Date;
