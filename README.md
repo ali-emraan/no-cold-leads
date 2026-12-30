@@ -1,5 +1,9 @@
 # No Cold Leads
 
+[![CI](https://github.com/maliemran24-png/no-cold-leads/actions/workflows/ci.yml/badge.svg)](https://github.com/maliemran24-png/no-cold-leads/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/no-cold-leads.svg)](https://www.npmjs.com/package/no-cold-leads)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Zero dependency helpers so small service businesses reply to enquiries fast, follow up politely, and stop when asked.
 
 A roofing firm, a clinic, a kitchen fitter. The pattern is the same. An enquiry lands at 9pm, nobody replies until morning, and by then the customer has booked someone else. This library holds the small, testable logic behind a fast first reply:
