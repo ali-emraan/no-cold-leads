@@ -91,7 +91,10 @@ npm run demo
 | `nextBusinessOpening(at, business)` | Next moment the business opens |
 | `clampToBusinessHours(at, business)` | Moves a time forward into business hours |
 | `followUpPlan({ receivedAt, business, steps })` | Timed acknowledgement, reminders and follow ups |
-| `messageFor(kind, data)` | Renders a built in template |
+| `messageFor(kind, data)` | Renders a built in English template |
+| `messageForLocale(kind, locale, data)` | Renders a template in `en`, `ur` (Roman Urdu) or `tr` (Turkish) |
+| `holidayPack(country, year)` | Holiday dates for `US` federal or `GB-ENG` England and Wales, computed from the official rules |
+| `holidayPacksForYears(country, years)` | Several years of holidays in one list for business hours |
 | `renderTemplate(template, data)` | Renders your own `{placeholder}` template |
 | `contactLinks({ phone, email, message, subject })` | WhatsApp, SMS, tel and mailto links |
 | `responseSla({ receivedAt, firstReplyAt, targetMinutes })` | First reply speed against a target |
@@ -110,18 +113,18 @@ npm run demo
 
 Good first contributions:
 
-- Message templates in another language, or for a specific trade.
-- Holiday calendars for a country, as data with a source link.
+- Message templates in another language. English, Roman Urdu and Turkish are done.
+- A holiday calendar for another country, computed from its official rules.
 - Urgency words for another language.
 - A scoring signal with a test that shows why it helps.
-- Examples wiring this into a real form handler.
+- A worked example for your trade, or wiring this into a real form handler.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Every change needs a test. Run `npm test`.
 
 ## Roadmap
 
-- Locale packs for templates and urgency words.
-- Country holiday data packs.
+- More locale packs. Spanish, Arabic and Portuguese are next.
+- More country holiday calendars.
 - Adapters for common form tools, kept dependency free.
 - A tiny hosted demo page.
 

@@ -1,1 +1,57 @@
-{"author":"Muhammad Ali Imran","bugs":{"url":"https://github.com/ali-emraan/no-cold-leads/issues"},"description":"Zero dependency helpers so small service businesses reply to enquiries fast, follow up politely, and stop when asked.","engines":{"node":">=18"},"exports":{".":{"import":"./src/index.js","types":"./src/index.d.ts"}},"files":["src","examples","README.md","LICENSE","CHANGELOG.md"],"homepage":"https://github.com/ali-emraan/no-cold-leads#readme","keywords":["leads","enquiries","follow-up","business-hours","small-business","whatsapp","crm","lead-response"],"license":"MIT","main":"./src/index.js","name":"no-cold-leads","publishConfig":{"access":"public"},"repository":{"type":"git","url":"git+https://github.com/ali-emraan/no-cold-leads.git"},"scripts":{"demo":"node examples/roofing.mjs","prepublishOnly":"npm test","test":"node --test"},"sideEffects":false,"type":"module","types":"./src/index.d.ts","version":"0.1.0"}
+{
+  "author": "Muhammad Ali Imran",
+  "bugs": {
+    "url": "https://github.com/ali-emraan/no-cold-leads/issues"
+  },
+  "description": "Zero dependency helpers so small service businesses reply to enquiries fast, follow up politely, and stop when asked.",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    }
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/ali-emraan/no-cold-leads#readme",
+  "keywords": [
+    "leads",
+    "enquiries",
+    "follow-up",
+    "business-hours",
+    "small-business",
+    "whatsapp",
+    "crm",
+    "lead-response",
+    "urdu",
+    "turkish",
+    "holidays",
+    "bank-holidays"
+  ],
+  "license": "MIT",
+  "main": "./src/index.js",
+  "name": "no-cold-leads",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ali-emraan/no-cold-leads.git"
+  },
+  "scripts": {
+    "demo": "node examples/roofing.mjs",
+    "prepublishOnly": "npm test",
+    "test": "node --test"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "types": "./src/index.d.ts",
+  "version": "0.2.0"
+}
